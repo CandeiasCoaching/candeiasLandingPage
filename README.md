@@ -13,6 +13,7 @@ A modern landing page built with **Next.js 15**, **TypeScript**, and **Tailwind 
 
 The header and expanded footer include a localized **Book Intake** link to
 [Calendly](https://calendly.com/candeiascoaching/intake?utm_source=website).
+The Plans **Book Free Consultation** button opens the same booking link.
 Booking opens in a new tab with website attribution; no Calendly widget is loaded
 on the homepage. The former First Block PDF section is no longer displayed.
 

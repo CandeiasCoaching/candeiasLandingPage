@@ -752,14 +752,15 @@ export default function Home() {
             {copy.home.planDetails.title}
           </h2>
           <div className="mb-4 mt-3 flex shrink-0 justify-center md:mb-5 md:mt-4">
-            <button
-              type="button"
-              onClick={() => setContactExpanded(true)}
+            <a
+              href={INTAKE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-black/45 px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.22em] text-white shadow-[0_18px_40px_rgba(0,0,0,0.32)] backdrop-blur-sm transition hover:border-white/40 hover:bg-black/65"
             >
               <span>{locale === 'nl' ? 'Boek Gratis Consult' : 'Book Free Consultation'}</span>
               <span aria-hidden="true">→</span>
-            </button>
+            </a>
           </div>
           <div
             className={`flex min-h-0 w-[200%] flex-1 transition-transform duration-700 ease-in-out ${
