@@ -13,7 +13,7 @@ type SiteCopy = {
     starter: string;
     standard: string;
     more: string;
-    firstBlock: string;
+    bookIntake: string;
     about: string;
   };
   home: {
@@ -59,10 +59,6 @@ type SiteCopy = {
       tenSessions: PlanDetail;
       varia: PlanDetail;
       back: string;
-    };
-    firstBlock: {
-      title: string;
-      pdfTitle: string;
     };
     vision: {
       title: string;
@@ -111,7 +107,7 @@ export const siteCopy = {
       starter: "Online Coaching",
       standard: "Standard",
       more: "More",
-      firstBlock: "The First Block",
+      bookIntake: "Book Intake",
       about: "About",
     },
     home: {
@@ -250,10 +246,6 @@ export const siteCopy = {
         },
         back: "Back",
       },
-      firstBlock: {
-        title: "The First Block",
-        pdfTitle: "The First Block PDF",
-      },
       vision: {
         title: "Our Vision",
         paragraphs: [
@@ -311,7 +303,7 @@ export const siteCopy = {
       starter: "Online Coaching",
       standard: "Standard",
       more: "Meer",
-      firstBlock: "The First Block",
+      bookIntake: "Boek intake",
       about: "Over",
     },
     home: {
@@ -449,10 +441,6 @@ export const siteCopy = {
           ],
         },
         back: "Terug",
-      },
-      firstBlock: {
-        title: "The First Block",
-        pdfTitle: "The First Block PDF",
       },
       vision: {
         title: "Onze Visie",

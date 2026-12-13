@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 const page = readFileSync('src/app/page.tsx', 'utf8');
 const copy = readFileSync('src/components/site-copy.ts', 'utf8');
 
-for (const label of ['plans', 'starter', 'standard', 'more', 'firstBlock']) {
+for (const label of ['plans', 'starter', 'standard', 'more', 'bookIntake']) {
   assert.match(copy, new RegExp(`${label}:`), `missing copy key: ${label}`);
 }
 
-for (const id of ['plans', 'more', 'first-block']) {
+for (const id of ['plans', 'more']) {
   assert.match(page, new RegExp(`id=["']${id}["']`), `missing section id: ${id}`);
 }
 
@@ -19,7 +19,14 @@ assert.match(page, /copy\.nav\.plans/, 'missing Plans nav item');
 assert.doesNotMatch(page, /copy\.nav\.contact/, 'Contact should not be in the top navigation');
 assert.doesNotMatch(page, /top-full[^"]*\bmt-3\b/, 'Plans dropdown must not have a hover gap before the menu');
 assert.match(page, /top-full[^"]*\bpt-3\b/, 'Plans dropdown needs a padded hover bridge to the menu');
-assert.match(page, /copy\.nav\.firstBlock/, 'missing The First Block nav item');
+assert.equal((page.match(/href=\{INTAKE_URL\}/g) ?? []).length, 2, 'Intake booking should appear in header and footer');
+assert.match(page, /https:\/\/calendly\.com\/candeiascoaching\/intake\?utm_source=website/, 'Intake URL must preserve website attribution');
+assert.match(page, /href=\{INTAKE_URL\}\s+target="_blank"\s+rel="noopener noreferrer"/, 'Intake link should open safely in a new tab');
+assert.match(page, /copy\.nav\.bookIntake/, 'missing Book Intake nav item');
+assert.match(copy, /bookIntake: "Book Intake"/, 'missing English intake label');
+assert.match(copy, /bookIntake: "Boek intake"/, 'missing Dutch intake label');
+assert.doesNotMatch(page, /first-block|firstBlock|FIRST_BLOCK|First_4_Weeks_Tracker/, 'First Block section and resources must be removed');
+assert.doesNotMatch(copy, /firstBlock:/, 'First Block copy must be removed');
 assert.match(page, /copy\.home\.planDetails\.starter/, 'missing Starter plan details');
 assert.match(page, /copy\.home\.planDetails\.standard/, 'missing Standard plan details');
 assert.match(copy, /advanced:/, 'missing Advanced plan details');
@@ -34,12 +41,6 @@ assert.match(page, /setPlansPanel\('details'\)/, 'More should reveal the details
 assert.match(page, /translate-x-\[-50%\]/, 'Plans container should slide left to reveal details');
 assert.match(page, /←\{'\s'\}\s*\{copy\.home\.planDetails\.back\}/, 'Details panel should show a left back control with an arrow');
 assert.doesNotMatch(copy, /Back to Starter & Standard|Terug naar Starter & Standard/, 'Back label should be concise');
-assert.doesNotMatch(page, /copy\.home\.firstBlock\.description/, 'First Block description text should not render');
-assert.doesNotMatch(copy, /Review the first block directly below\.|Bekijk het eerste blok hieronder\./, 'First Block review prompt should be removed');
-assert.match(page, /drive\.google\.com\/file\/d\/1_jLtk7zmwKQgUbek9FmPczlwffLkBRp5/, 'missing first block Google Drive URL');
-assert.match(page, /href=\{FIRST_BLOCK_PDF_URL\}/, 'First Block PDF controls should use the Drive URL');
-assert.doesNotMatch(page, /the_first_block\.pdf/, 'First Block must not reference a local PDF');
-assert.doesNotMatch(page, /<iframe/, 'First Block must not embed a PDF iframe');
 assert.doesNotMatch(page, /<section\s+id="contact"/, 'Contact should not be a snap section');
 assert.match(page, /contactExpanded/, 'Missing collapsible contact footer state');
 assert.match(page, /fixed inset-x-0 bottom-0/, 'Contact footer should be a full-width bottom bar');

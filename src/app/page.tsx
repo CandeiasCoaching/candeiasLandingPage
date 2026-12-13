@@ -3,7 +3,6 @@
 import { siteCopy } from '@/components/site-copy';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { useLanguage } from '@/components/language-provider';
-import { VideoCarousel } from '@/components/video-carousel';
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -18,7 +17,7 @@ const TRAINERIZE_ONLINE_12_WEEKS_URL =
   'https://www.trainerize.me/profile/candeiascoaching/?planGUID=ff95021f959b4a18b7c870fbad1b924b';
 const TRAINERIZE_ONLINE_4_WEEKS_URL =
   'https://www.trainerize.me/profile/candeiascoaching/?planGUID=4275213e27be44c4ac1732e079bafe06';
-const FIRST_BLOCK_PDF_URL = 'https://drive.google.com/file/d/1_jLtk7zmwKQgUbek9FmPczlwffLkBRp5/view?usp=drive_link';
+const INTAKE_URL = 'https://calendly.com/candeiascoaching/intake?utm_source=website';
 
 const VISION_SHOTS = [
   '/res/shots/1.jpg',
@@ -152,33 +151,13 @@ const FALLBACK_REVIEWS: { nl: ReviewItem[]; en: ReviewItem[] } = {
   ],
 };
 
-const VIDEOS_BASE_URL = (process.env.NEXT_PUBLIC_VIDEOS_BASE_URL ?? '/res/videos').replace(/\/$/, '');
-
-const videoUrl = (filename: string) => `${VIDEOS_BASE_URL}/${encodeURIComponent(filename)}`;
-
-const FIRST_BLOCK_VIDEOS = [
-  { src: videoUrl('cable row.mp4'), label: 'Cable row' },
-  { src: videoUrl('chest press machine 9x16.mp4'), label: 'Chest press' },
-  { src: videoUrl('incline chest press machine.mp4'), label: 'Incline chest press' },
-  { src: videoUrl('lat pulldown.mp4'), label: 'Lat pulldown' },
-  { src: videoUrl('lat raise.mp4'), label: 'Lat raise' },
-  { src: videoUrl('dumbbell curl.mp4'), label: 'Dumbbell curl' },
-  { src: videoUrl('preacher curl.mp4'), label: 'Preacher curl' },
-  { src: videoUrl('pushdown.mp4'), label: 'Pushdown' },
-  { src: videoUrl('hacksquat.mp4'), label: 'Hack squat' },
-  { src: videoUrl('Leg press.mp4'), label: 'Leg press' },
-  { src: videoUrl('leg extension.mp4'), label: 'Leg extension' },
-  { src: videoUrl('leg curl.mp4'), label: 'Leg curl' },
-  { src: videoUrl('calf raise.mp4'), label: 'Calf raise' },
-];
-
 type PlanDetailCard = {
   title: string;
   features: string[];
   price?: string;
 };
 
-type SectionId = 'home' | 'plans' | 'starter' | 'standard' | 'first-block' | 'about';
+type SectionId = 'home' | 'plans' | 'starter' | 'standard' | 'about';
 
 export default function Home() {
   const { locale } = useLanguage();
@@ -197,7 +176,6 @@ export default function Home() {
   const [homeBannerW, setHomeBannerW] = useState(0);
   const [visionInView, setVisionInView] = useState(false);
   const [plansInView, setPlansInView] = useState(false);
-  const [firstBlockInView, setFirstBlockInView] = useState(false);
 
   const mainRef = useRef<HTMLDivElement | null>(null);
   const homeRef = useRef<HTMLElement | null>(null);
@@ -205,7 +183,6 @@ export default function Home() {
   const starterRef = useRef<HTMLElement | null>(null);
   const standardRef = useRef<HTMLElement | null>(null);
   const moreRef = useRef<HTMLButtonElement | null>(null);
-  const firstBlockRef = useRef<HTMLElement | null>(null);
   const aboutRef = useRef<HTMLElement | null>(null);
   const homeBannerRef = useRef<HTMLDivElement | null>(null);
   const visionBannerRef = useRef<HTMLDivElement | null>(null);
@@ -265,7 +242,6 @@ export default function Home() {
       plans: plansRef,
       starter: starterRef,
       standard: standardRef,
-      'first-block': firstBlockRef,
       about: aboutRef,
     }[section];
 
@@ -348,27 +324,11 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const target = firstBlockRef.current;
-    if (!target) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          setFirstBlockInView(entry.intersectionRatio > 0.25);
-        }
-      },
-      { root: mainRef.current, threshold: [0, 0.25, 0.5] },
-    );
-    io.observe(target);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
     const sectionRef = {
       home: homeRef,
       plans: plansRef,
       starter: starterRef,
       standard: standardRef,
-      'first-block': firstBlockRef,
       about: aboutRef,
     }[activeSection];
 
@@ -558,12 +518,14 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <button
+              <a
                 className="transition hover:text-white"
-                onClick={() => scrollToSection('first-block')}
+                href={INTAKE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                {copy.nav.firstBlock}
-              </button>
+                {copy.nav.bookIntake}
+              </a>
               <button
                 className="transition hover:text-white"
                 onClick={() => scrollToSection('about')}
@@ -920,74 +882,6 @@ export default function Home() {
       </section>
 
       <section
-        id="first-block"
-        ref={firstBlockRef}
-        className="relative z-10 mx-auto flex min-h-[100svh] snap-end flex-col justify-start px-6 pt-32 scroll-mt-24 md:min-h-screen md:pt-36"
-      >
-        <div className="mx-auto w-full max-w-6xl">
-          <div className="mb-10 grid items-center gap-10 md:grid-cols-2 md:gap-12">
-            <div
-              className={`text-left transition-all duration-700 ease-out ${
-                firstBlockInView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-              }`}
-            >
-              <h2 className="text-sm uppercase tracking-[0.35em] text-white/85 md:text-base">
-                {copy.home.firstBlock.title}
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-white/85 md:text-lg">
-                Most beginner guides you find online are generic programs that are easy to follow but don&apos;t teach you anything.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-white/85 md:text-lg">
-                This guide will help you understand the basics of training and dieting rather than just telling you what to do.
-              </p>
-            </div>
-            <div>
-              <VideoCarousel
-                videos={FIRST_BLOCK_VIDEOS}
-                prevLabel={locale === 'nl' ? 'Vorige' : 'Previous'}
-                nextLabel={locale === 'nl' ? 'Volgende' : 'Next'}
-              />
-            </div>
-          </div>
-          <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-black/25 shadow-[0_18px_40px_rgba(0,0,0,0.32)] backdrop-blur-sm md:mt-12">
-            <div className="flex flex-col items-start gap-3 border-t border-white/10 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-5">
-              <a
-                href={FIRST_BLOCK_PDF_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-white/70 transition hover:text-white"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-4 w-4 shrink-0"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M11 3a1 1 0 100 2h2.586L8.293 10.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
-                  <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
-                </svg>
-                {locale === 'nl' ? 'PDF bekijken' : 'View PDF'}
-              </a>
-              <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.14em] text-white/70 sm:gap-3 sm:text-sm sm:tracking-[0.2em]">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
-                </svg>
-                {locale === 'nl' ? 'Downloaden' : 'Download'}
-                <a href={FIRST_BLOCK_PDF_URL} target="_blank" rel="noreferrer" className="transition hover:text-white">
-                  PDF
-                </a>
-                <span className="text-white/30">|</span>
-                <a href="/res/First_4_Weeks_Tracker.xlsx" download className="transition hover:text-white">
-                  Tracker
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
         id="about"
         ref={aboutRef}
         className="relative z-10 flex min-h-[100svh] snap-start items-center overflow-hidden scroll-mt-24 md:min-h-screen"
@@ -1292,7 +1186,6 @@ export default function Home() {
                   {[
                     { label: copy.nav.home, action: () => scrollToSection('home') },
                     { label: copy.nav.plans, action: () => scrollToSection('plans') },
-                    { label: copy.nav.firstBlock, action: () => scrollToSection('first-block') },
                     { label: copy.nav.about, action: () => scrollToSection('about') },
                   ].map((item) => (
                     <button
@@ -1307,6 +1200,15 @@ export default function Home() {
                       {item.label}
                     </button>
                   ))}
+                  <a
+                    href={INTAKE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-left transition hover:text-white"
+                    onClick={() => setContactExpanded(false)}
+                  >
+                    {copy.nav.bookIntake}
+                  </a>
                 </div>
               </div>
 
